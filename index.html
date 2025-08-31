@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>BD TM EARNING BOT</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+body { font-family: Arial, sans-serif; background: #121212; color: #e0e0e0; text-align:center; padding:20px;}
+.card { background:#1e1e1e; padding:20px; margin:15px; border-radius:12px;}
+.balance-amount { font-size:32px; margin-bottom:10px;}
+.btn { padding:15px; margin:10px; border-radius:10px; cursor:pointer; background:#007bff; color:#fff; border:none;}
+.btn:disabled { background:#555; cursor:not-allowed;}
+input { padding:12px; width:80%; border-radius:8px; border:none; margin-bottom:10px;}
+</style>
+</head>
+<body>
+
+<h1>BD TM EARNING BOT</h1>
+<p>Watch Ads & Earn via Bkash</p>
+
+<div class="card">
+<h2>Balance</h2>
+<div class="balance-amount" id="balanceDisplay">৳0</div>
+<button class="btn" id="rewardedBtn">Watch Ad (+৳2)</button>
+</div>
+
+<div class="card">
+<h2>Withdraw</h2>
+<input type="text" id="bkashNumber" placeholder="Bkash Number">
+<button class="btn" id="withdrawBtn" disabled>Withdraw</button>
+</div>
+
+<div class="card">
+<h2>Referral</h2>
+<div id="referralLink" style="padding:10px; border:1px dashed #ccc; margin-top:10px; cursor:pointer;">Your Referral Link</div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const tg = window.Telegram.WebApp;
+
+    const ADMIN_ID = 7691157254; // Admin ID
+    const BOT_TOKEN = "8426180748:AAGUfNPmf-J0bRhj7dRWk8uYzjj5UaKnLV0"; // Bot Token
+
+    const WITHDRAW_THRESHOLD = 100; // ১০০ টাকা
+    const AD_REWARD = 2;             // প্রতি ad ২ টাকা
+
+    let state = {
+        balance: parseInt(localStorage.getItem('balance') || '0'),
+        totalAds: parseInt(localStorage.getItem('totalAds') || '0')
+    };
+
+    const balanceDisplay = document.getElementById('balanceDisplay');
+    const rewardedBtn = document.getElementById('rewardedBtn');
+    const withdrawBtn = document.getElementById('withdrawBtn');
+    const bkashInput = document.getElementById('bkashNumber');
+    const referralLinkDisplay = document.getElementById('referralLink');
+
+    function updateUI() {
+        balanceDisplay.textContent = `৳${state.balance}`;
+        withdrawBtn.disabled = state.balance < WITHDRAW_THRESHOLD;
+        referralLinkDisplay.textContent = `https://t.me/BD_TM_EARNING_BOT?start=${tg.initDataUnsafe.user.id}`;
+    }
+
+    // Rewarded Ad
+    rewardedBtn.addEventListener('click', function() {
+        show_9802266().then(() => {
+            state.balance += AD_REWARD;
+            state.totalAds++;
+            localStorage.setItem('balance', state.balance);
+            localStorage.setItem('totalAds', state.totalAds);
+            updateUI();
+            alert(`+৳${AD_REWARD} added for watching ad!`);
+        }).catch(err => {
+            console.error('Ad failed to show:', err);
+            alert('Failed to load ad, try again.');
+        });
+    });
+
+    // Withdraw Request (Bkash only)
+    withdrawBtn.addEventListener('click', function() {
+        const bkashNumber = bkashInput.value.trim();
+        if(bkashNumber.length < 10){
+            alert('Enter valid Bkash number');
+            return;
+        }
+        const user = tg.initDataUnsafe.user;
+        const message = `--- Withdrawal Request ---\nUser ID: ${user.id}\nName: ${user.first_name} ${user.last_name || ''}\nAmount: ৳${state.balance}\nBkash: ${bkashNumber}`;
+        tg.sendData(message);
+        alert('Withdrawal request sent to Admin');
+        state.balance = 0;
+        localStorage.setItem('balance', state.balance);
+        updateUI();
+        bkashInput.value = '';
+    });
+
+    updateUI();
+});
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>BD TM EARNING BOT</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+body { font-family: Arial, sans-serif; background: #121212; color: #e0e0e0; text-align:center; padding:20px;}
+.card { background:#1e1e1e; padding:20px; margin:15px; border-radius:12px;}
+.balance-amount { font-size:32px; margin-bottom:10px;}
+.btn { padding:15px; margin:10px; border-radius:10px; cursor:pointer; background:#007bff; color:#fff; border:none;}
+.btn:disabled { background:#555; cursor:not-allowed;}
+input { padding:12px; width:80%; border-radius:8px; border:none; margin-bottom:10px;}
+</style>
+</head>
+<body>
+
+<h1>BD TM EARNING BOT</h1>
+<p>Watch Ads & Earn via Bkash</p>
+
+<div class="card">
+<h2>Balance</h2>
+<div class="balance-amount" id="balanceDisplay">৳0</div>
+<button class="btn" id="rewardedBtn">Watch Ad (+৳2)</button>
+</div>
+
+<div class="card">
+<h2>Withdraw</h2>
+<input type="text" id="bkashNumber" placeholder="Bkash Number">
+<button class="btn" id="withdrawBtn" disabled>Withdraw</button>
+</div>
+
+<div class="card">
+<h2>Referral</h2>
+<div id="referralLink" style="padding:10px; border:1px dashed #ccc; margin-top:10px; cursor:pointer;">Your Referral Link</div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const tg = window.Telegram.WebApp;
+
+    const ADMIN_ID = 7691157254; // আপনার Admin ID
+    const BOT_TOKEN = "8426180748:AAGUfNPmf-J0bRhj7dRWk8uYzjj5UaKnLV0"; // আপনার Bot Token
+
+    const WITHDRAW_THRESHOLD = 100; // ১০০ টাকা
+    const AD_REWARD = 2;             // প্রতি ad ২ টাকা
+
+    let state = {
+        balance: parseInt(localStorage.getItem('balance') || '0'),
+        totalAds: parseInt(localStorage.getItem('totalAds') || '0')
+    };
+
+    const balanceDisplay = document.getElementById('balanceDisplay');
+    const rewardedBtn = document.getElementById('rewardedBtn');
+    const withdrawBtn = document.getElementById('withdrawBtn');
+    const bkashInput = document.getElementById('bkashNumber');
+    const referralLinkDisplay = document.getElementById('referralLink');
+
+    function updateUI() {
+        balanceDisplay.textContent = `৳${state.balance}`;
+        withdrawBtn.disabled = state.balance < WITHDRAW_THRESHOLD;
+        referralLinkDisplay.textContent = `https://t.me/BD_TM_EARNING_BOT?start=${tg.initDataUnsafe.user.id}`;
+    }
+
+    // AD Watch Reward with show_9802266()
+    rewardedBtn.addEventListener('click', function() {
+        show_9802266().then(() => {
+            state.balance += AD_REWARD;
+            state.totalAds++;
+            localStorage.setItem('balance', state.balance);
+            localStorage.setItem('totalAds', state.totalAds);
+            updateUI();
+            alert(`+৳${AD_REWARD} added for watching ad!`);
+        }).catch(err => {
+            console.error('Ad failed to show:', err);
+            alert('Failed to load ad, try again.');
+        });
+    });
+
+    // Withdraw Request (Bkash only)
+    withdrawBtn.addEventListener('click', function() {
+        const bkashNumber = bkashInput.value.trim();
+        if(bkashNumber.length < 10){
+            alert('Enter valid Bkash number');
+            return;
+        }
+        const user = tg.initDataUnsafe.user;
+        const message = `--- Withdrawal Request ---\nUser ID: ${user.id}\nName: ${user.first_name} ${user.last_name || ''}\nAmount: ৳${state.balance}\nBkash: ${bkashNumber}`;
+        tg.sendData(message); // Admin-এ request যাবে
+        alert('Withdrawal request sent to Admin');
+        state.balance = 0;
+        localStorage.setItem('balance', state.balance);
+        updateUI();
+        bkashInput.value = '';
+    });
+
+    updateUI();
+});
+</script>
+
+</body>
+</html>
